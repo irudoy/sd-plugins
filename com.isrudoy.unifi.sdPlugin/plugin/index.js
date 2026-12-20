@@ -96,7 +96,7 @@ const { createCanvas } = require('@napi-rs/canvas');
 // ============================================================
 
 /** @type {boolean} */
-const DEBUG = !process.env.CI;
+const DEBUG = process.env.SD_DEBUG === '1';
 
 /** @type {string} */
 const logFile = path.join(__dirname, 'plugin.log');

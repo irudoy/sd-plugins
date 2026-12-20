@@ -148,8 +148,8 @@ jobs:
       - name: Disable DEBUG for release
         run: |
           PLUGIN_DIR="com.isrudoy.${{ matrix.plugin }}.sdPlugin"
-          find "$PLUGIN_DIR/plugin" -name "common.js" -exec \
-            sed -i 's/const DEBUG = true;/const DEBUG = false;/' {} +
+          find "$PLUGIN_DIR/plugin" -name "*.js" -not -path "*/node_modules/*" -exec \
+            sed -i -E 's/^const DEBUG = .*;/const DEBUG = false;/' {} +
 
       - name: Create ZIP archive
         run: |
